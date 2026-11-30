@@ -179,22 +179,33 @@
       3. This starter page sends app actions to Apps Script as top-level navigation
          (not inside a Google Sites iframe).
     */
-    const KARYNEX_APP_URL = "https://script.google.com/macros/s/AKfycbzFNdk0XChdvdNcjoDNHrmWCttZ4JV5xSo1nY3niSm06NSsCP0582JH84MWgbEJYB_L/exec";
+  
+const KARYNEX_APP_URL = "https://script.google.com/macros/s/AKfycbzFNdk0XChdvdNcjoDNHrmWCttZ4JV5xSo1nY3niSm06NSsCP0582JH84MWgbEJYB_L/exec";
 
-    function getAppPageUrl(page) {
-      if (!KARYNEX_APP_URL || KARYNEX_APP_URL.includes("https://script.google.com/macros/s/AKfycbzFNdk0XChdvdNcjoDNHrmWCttZ4JV5xSo1nY3niSm06NSsCP0582JH84MWgbEJYB_L/exec")) {
-        alert("URL Apps Script belum diatur. Buka index.html dan isi KARYNEX_APP_URL dengan URL Web App yang berakhiran /exec.");
-        return null;
-      }
-      try {
-        const url = new URL(KARYNEX_APP_URL);
-        url.searchParams.set("page", page);
-        return url.toString();
-      } catch (error) {
-        alert("URL Apps Script tidak valid. Periksa kembali nilai KARYNEX_APP_URL.");
-        return null;
-      }
+function getAppPageUrl(page) {
+  if (
+    !KARYNEX_APP_URL ||
+    KARYNEX_APP_URL.includes("PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE")
+  ) {
+    alert("URL Apps Script belum diatur. Periksa kembali konfigurasi URL.");
+    return null;
+  }
+
+  try {
+    const url = new URL(KARYNEX_APP_URL);
+
+    if (!url.pathname.endsWith("/exec")) {
+      throw new Error("URL harus berakhiran /exec");
     }
+
+    url.searchParams.set("page", page);
+    return url.toString();
+
+  } catch (error) {
+    alert("URL Apps Script tidak valid. Periksa kembali URL Web App.");
+    return null;
+  }
+}
 
     document.querySelectorAll("[data-app-page]").forEach((link) => {
       const page = link.getAttribute("data-app-page");
