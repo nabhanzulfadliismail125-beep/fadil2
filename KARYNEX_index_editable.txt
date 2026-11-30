@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#087DBB">
+  <meta name="description" content="KARYNEX — Where Creativity Meets Opportunity. Discover creators, showcase work, and find creative opportunities.">
+  <title>KARYNEX — Where Creativity Meets Opportunity</title>
+  <style>
+    :root {
+      --blue: #087DBB;
+      --blue-deep: #075E91;
+      --lime: #D6FF55;
+      --ink: #172536;
+      --muted: #5D6C7C;
+      --paper: #FFFFFF;
+      --ice: #EEF5FA;
+      --line: rgba(255,255,255,.28);
+      --radius: 24px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    a { color: inherit; text-decoration: none; }
+    .site-header {
+      width: min(1180px, calc(100% - 48px)); margin: 0 auto;
+      min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 850; letter-spacing: .09em; font-size: 22px; }
+    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; background: var(--blue); color: var(--lime); font-size: 23px; font-weight: 900; letter-spacing: 0; }
+    .nav { display: flex; align-items: center; gap: 30px; color: #26394B; font-size: 14px; font-weight: 650; }
+    .nav a:hover { color: var(--blue); }
+    .actions { display: flex; align-items: center; gap: 10px; }
+    .button { border: 1px solid transparent; min-height: 46px; padding: 0 20px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-outline { border-color: #D7E2EA; background: white; color: var(--ink); }
+    .button-lime { background: var(--lime); color: #142638; box-shadow: 0 8px 20px rgba(214,255,85,.16); }
+    .button-blue { background: var(--blue); color: white; }
+    .hero-wrap { width: min(1180px, calc(100% - 48px)); margin: 10px auto 0; }
+    .hero {
+      position: relative; overflow: hidden; min-height: 620px; border-radius: 3px;
+      padding: clamp(40px, 6vw, 76px); color: white;
+      background: linear-gradient(118deg, #087DBB 0%, #078AC4 56%, #0796C8 100%);
+      isolation: isolate;
+    }
+    .hero::before, .hero::after { content: ""; position: absolute; border: 1px solid rgba(255,255,255,.18); border-radius: 50%; z-index: -1; }
+    .hero::before { width: 670px; height: 670px; right: 4%; top: -42%; }
+    .hero::after { width: 510px; height: 510px; right: 10%; top: -24%; }
+    .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 28px; }
+    .eyebrow { width: fit-content; display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(255,255,255,.43); border-radius: 999px; padding: 10px 15px; text-transform: uppercase; letter-spacing: .13em; font-size: 10px; font-weight: 850; }
+    .eyebrow-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px rgba(214,255,85,.16); }
+    h1 { margin: 27px 0 20px; max-width: 650px; font-size: clamp(48px, 6.4vw, 82px); line-height: .99; letter-spacing: -.065em; font-weight: 900; }
+    h1 span { color: var(--lime); }
+    .hero-copy { max-width: 570px; margin: 0; color: rgba(255,255,255,.9); font-size: 16px; line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .hero .button-outline { color: white; background: transparent; border-color: rgba(255,255,255,.55); }
+    .showcase { min-height: 390px; position: relative; display: grid; place-items: center; }
+    .show-card { position: absolute; border-radius: 22px; padding: 23px; box-shadow: 0 24px 50px rgba(0,38,67,.2); }
+    .show-card small { display: block; font-size: 9px; letter-spacing: .13em; font-weight: 900; }
+    .show-card h2 { margin: 36px 0 12px; font-size: clamp(22px, 2.4vw, 31px); line-height: 1.03; letter-spacing: -.05em; }
+    .show-card p { margin: 0; font-size: 11px; line-height: 1.55; }
+    .card-white { width: 230px; left: 1%; top: 16%; background: #F5FAFD; color: #17334B; transform: rotate(-8deg); }
+    .card-dark { width: 220px; right: 0; top: 9%; background: #172536; color: white; transform: rotate(7deg); }
+    .card-lime { width: 245px; left: 27%; bottom: 4%; background: var(--lime); color: #17334B; transform: rotate(-2deg); z-index: 2; }
+    .card-lime h2 { margin-top: 28px; }
+    .mini-bars { height: 42px; display: flex; gap: 8px; align-items: end; margin-top: 19px; }
+    .mini-bars i { display: block; width: 25px; border-radius: 5px 5px 2px 2px; background: var(--blue); }
+    .mini-bars i:nth-child(1) { height: 18px; }.mini-bars i:nth-child(2) { height: 35px; }.mini-bars i:nth-child(3) { height: 25px; }.mini-bars i:nth-child(4) { height: 42px; }
+    .spark { position: absolute; right: 18px; top: 18px; width: 25px; height: 25px; border-radius: 50%; background: var(--lime); color: #17334B; display: grid; place-items: center; font-weight: 900; }
+    .hero-foot { margin-top: 54px; padding-top: 24px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; color: white; text-transform: uppercase; letter-spacing: .11em; font-size: 10px; font-weight: 800; }
+    .hero-foot b { color: var(--lime); }
+    .below { width: min(1180px, calc(100% - 48px)); margin: 76px auto; }
+    .below-heading { max-width: 630px; }
+    .kicker { color: var(--blue); text-transform: uppercase; letter-spacing: .14em; font-size: 11px; font-weight: 900; }
+    .below h2 { margin: 12px 0; font-size: clamp(30px, 4vw, 48px); letter-spacing: -.05em; line-height: 1.05; }
+    .below p { color: var(--muted); line-height: 1.75; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 30px; }
+    .feature { border: 1px solid #E3EBF1; border-radius: 19px; padding: 25px; background: #fff; }
+    .feature-number { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: var(--ice); color: var(--blue); font-size: 12px; font-weight: 900; }
+    .feature h3 { margin: 20px 0 7px; font-size: 18px; }
+    .feature p { margin: 0; font-size: 13px; }
+    footer { width: min(1180px, calc(100% - 48px)); margin: 0 auto; padding: 26px 0 36px; border-top: 1px solid #E3EBF1; display: flex; justify-content: space-between; gap: 16px; color: var(--muted); font-size: 12px; }
+    .mobile-menu { display: none; }
+    @media (max-width: 900px) {
+      .nav { gap: 16px; }.hero-grid { grid-template-columns: 1fr; }.showcase { min-height: 360px; max-width: 550px; width: 100%; margin: 0 auto; }
+      .hero { padding: 42px 34px; }.hero-foot { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .site-header { width: calc(100% - 32px); min-height: 72px; }.nav { display: none; }.brand { font-size: 18px; }.brand-mark { width: 34px; height: 34px; }
+      .actions .button-outline { display: none; }.actions .button { min-height: 40px; padding: 0 14px; font-size: 11px; }
+      .hero-wrap, .below, footer { width: calc(100% - 24px); }.hero { padding: 34px 23px; min-height: 0; }.hero-grid { gap: 5px; } h1 { font-size: clamp(43px, 13vw, 64px); }
+      .hero-copy { font-size: 14px; }.showcase { min-height: 300px; transform: scale(.92); transform-origin: center; margin: -4px -12px; width: calc(100% + 24px); }
+      .card-white { left: 0; width: 190px; }.card-dark { width: 185px; }.card-lime { width: 205px; left: 25%; }
+      .hero-foot { margin-top: 27px; font-size: 9px; }.feature-grid { grid-template-columns: 1fr; }.below { margin: 52px auto; } footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="KARYNEX Home"><span class="brand-mark">K</span><span>KARYNEX</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#top">Home</a>
+      <a data-app-page="explore" href="#explore">Explore Creators</a>
+      <a data-app-page="marketplace" href="#marketplace">Marketplace</a>
+      <a href="#how-it-works">How it works</a>
+    </nav>
+    <div class="actions">
+      <a class="button button-outline" data-app-page="login" href="#login">Login</a>
+      <a class="button button-lime" data-app-page="register" href="#register">Join KARYNEX ↗</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero-wrap">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>The creative marketplace</div>
+            <h1 id="hero-title">Make your work <span>worth discovering.</span></h1>
+            <p class="hero-copy">A place for creators to showcase what they do best, connect with new people, and turn creative skills into real opportunities.</p>
+            <div class="hero-actions">
+              <a class="button button-lime" data-app-page="explore" href="#explore">Explore Creators&nbsp; ↗</a>
+              <a class="button button-outline" data-app-page="register" href="#register">Start your creative journey</a>
+            </div>
+          </div>
+          <div class="showcase" aria-label="Creative work showcase">
+            <article class="show-card card-white">
+              <small>BRAND IDENTITY</small><span class="spark">✳</span>
+              <h2>Shape a stronger identity.</h2>
+              <div class="mini-bars"><i></i><i></i><i></i><i></i></div>
+            </article>
+            <article class="show-card card-dark">
+              <small>DIGITAL PRODUCT</small><span class="spark">↗</span>
+              <h2>Ideas into experiences.</h2>
+              <p>Interfaces, systems, and details that make products feel right.</p>
+            </article>
+            <article class="show-card card-lime">
+              <small>CREATIVE WORK <span style="float:right">03</span></small>
+              <h2>Made to stand out.</h2>
+              <p>Show the process. Share the result. Find your next opportunity.</p>
+            </article>
+          </div>
+        </div>
+        <div class="hero-foot">
+          <div><b>Discover</b> new perspectives</div>
+          <div><b>Showcase</b> your best work</div>
+          <div><b>Connect</b> with opportunities</div>
+          <div>Built for creative minds</div>
+        </div>
+      </section>
+    </div>
+
+    <section class="below" id="how-it-works">
+      <div class="below-heading">
+        <div class="kicker">Where creativity meets opportunity</div>
+        <h2>Your next creative opportunity starts here.</h2>
+        <p>KARYNEX brings creative portfolios, services, and people into one place—so good work has more room to be discovered.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature" id="explore"><div class="feature-number">01</div><h3>Discover creators</h3><p>Explore creative profiles and find work that inspires your next idea.</p></article>
+        <article class="feature" id="marketplace"><div class="feature-number">02</div><h3>Explore services</h3><p>Find creative services and opportunities in one focused marketplace.</p></article>
+        <article class="feature"><div class="feature-number">03</div><h3>Show your work</h3><p>Build your portfolio, present your skills, and connect with new possibilities.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#top"><span class="brand-mark">K</span><span>KARYNEX</span></a>
+    <span>Where Creativity Meets Opportunity.</span>
+    <span>© <span id="year"></span> KARYNEX</span>
+  </footer>
+
+  <script>
+    /*
+      SETUP:
+      1. Replace the placeholder below with your deployed Apps Script Web App URL.
+      2. Keep the URL ending in /exec.
+      3. This starter page sends app actions to Apps Script as top-level navigation
+         (not inside a Google Sites iframe).
+    */
+    const KARYNEX_APP_URL = "https://script.google.com/macros/s/AKfycbzFNdk0XChdvdNcjoDNHrmWCttZ4JV5xSo1nY3niSm06NSsCP0582JH84MWgbEJYB_L/exec";
+
+    function getAppPageUrl(page) {
+      if (!KARYNEX_APP_URL || KARYNEX_APP_URL.includes("https://script.google.com/macros/s/AKfycbzFNdk0XChdvdNcjoDNHrmWCttZ4JV5xSo1nY3niSm06NSsCP0582JH84MWgbEJYB_L/exec")) {
+        alert("URL Apps Script belum diatur. Buka index.html dan isi KARYNEX_APP_URL dengan URL Web App yang berakhiran /exec.");
+        return null;
+      }
+      try {
+        const url = new URL(KARYNEX_APP_URL);
+        url.searchParams.set("page", page);
+        return url.toString();
+      } catch (error) {
+        alert("URL Apps Script tidak valid. Periksa kembali nilai KARYNEX_APP_URL.");
+        return null;
+      }
+    }
+
+    document.querySelectorAll("[data-app-page]").forEach((link) => {
+      const page = link.getAttribute("data-app-page");
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        const destination = getAppPageUrl(page);
+        if (destination) window.location.assign(destination);
+      });
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
